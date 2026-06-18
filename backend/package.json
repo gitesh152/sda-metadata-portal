@@ -1,0 +1,26 @@
+{
+  "name": "backend",
+  "version": "1.0.0",
+  "description": "",
+  "license": "ISC",
+  "author": "",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node --enable-source-maps server.js",
+    "dev": "nodemon --legacy-watch server.js",
+    "health": "node -r dotenv/config -e \"require('http').get('http://localhost:'+(process.env.PORT||8000)+'/health',r=>{console.log(r.statusCode);process.exit(r.statusCode===200?0:1);}).on('error',()=>process.exit(1));\""
+  },
+  "dependencies": {
+    "compression": "^1.8.1",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "express-rate-limit": "^8.5.2",
+    "helmet": "^8.2.0",
+    "hpp": "^0.2.3",
+    "joi": "^18.2.1",
+    "uuid": "^14.0.0"
+  }
+}
